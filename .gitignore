@@ -1,0 +1,37 @@
+# 运行时与本机环境
+.env
+.venv/
+venv/
+env/
+
+# 依赖与构建产物
+node_modules/
+target/
+dist/
+build/
+coverage/
+*.egg-info/
+.eggs/
+
+# 运行期数据与日志（索引、缓存、审计包、报告）
+data/
+logs/
+reports/
+out/
+*.log
+
+# 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# 编辑器与系统
+.idea/
+.vscode/
+.DS_Store
+
+# round 元数据（不应进入发布仓库）
+score.json

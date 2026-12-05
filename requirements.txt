@@ -1,0 +1,9 @@
+# 运行时依赖（pip install -r requirements.txt 即用）
+PySide6>=6.5
+httpx>=0.27
+click>=8.1
+python-dotenv>=1.0
+
+# 测试依赖
+pytest>=8.0
+pytest-httpx>=0.30

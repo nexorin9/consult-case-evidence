@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "consult-case-evidence"
+version = "0.1.0"
+description = "会诊病例证据检索系统：按制度要件检索官方依据，逐条给出文号、条款原文、字符偏移与 sha256 指纹（本轮命令行主干；患者记录层按 spec.md 后续接入）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ChaosForge" }]
+keywords = ["hospital", "consultation", "evidence", "regulation", "cli"]
+
+dependencies = [
+    "PySide6>=6.5",
+    "httpx>=0.27",
+    "click>=8.1",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-httpx>=0.30",
+]
+
+[project.scripts]
+consult-evidence = "consult_evidence.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["src"]

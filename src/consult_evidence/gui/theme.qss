@@ -1,0 +1,474 @@
+/* ===========================================================================
+ * consult-case-evidence · 院内会诊取证工作台 · theme.qss
+ * 单一色值来源：本文件的 #hex 与 src/consult_evidence/gui/theme.py 一一对应。
+ * 修改颜色请先改 theme.py 的语义令牌，再同步此处；其余 gui/*.py 禁止裸色。
+ * 基调：深色底、列表为主、选中态明确、字号 13-15px、中高留白。
+ * =========================================================================== */
+
+/* focus-visible：可交互元素必须有可见焦点环，禁止 outline 直接置空。
+   Web 侧写法：:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+   Qt 侧写法：用 :focus 伪态的 border / outline 表达，颜色取 accent 与 ring。 */
+/* prefers-reduced-motion（降低动效）降级策略：
+   Web 侧：@media (prefers-reduced-motion: reduce){*,*::before,*::after{
+     animation-duration:.001ms!important;animation-iteration-count:1!important;
+     transition-duration:.001ms!important}}
+   Qt 侧：所有过渡时长由 theme.DURATION_MS 统一控制，取 120ms 下限；
+   系统请求降低动效时不创建 QPropertyAnimation，只保留颜色/透明度的瞬时切换。
+   本样式表本身不声明任何动画，因此天然满足降级要求。 */
+/* tabular-nums：时间轴时间列、编码列、计数徽标一律等宽数字，避免刷新跳字。
+   Web 侧：font-variant-numeric: tabular-nums;
+   Qt 侧：QTableWidget / QTreeWidget / QTableView 的数值列使用 FONT_MONO 等宽字体
+   并右对齐；本 QSS 用 monospace 字体族承载同一语义。 */
+
+QWidget {
+    background: #14181B;
+    color: #E8ECEE;
+    font: 13px "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+    selection-background-color: #12312E;
+    selection-color: #E8ECEE;
+}
+
+QMainWindow {
+    background: #14181B;
+}
+
+QFrame {
+    background: #1B2024;
+    border: 1px solid #2A3136;
+    border-radius: 6px;
+}
+
+QFrame[uiRole="panel"] {
+    background: #1B2024;
+    border: 1px solid #2A3136;
+    border-radius: 10px;
+}
+
+QFrame[uiRole="divider"] {
+    background: #2A3136;
+    border: 0;
+    max-height: 1px;
+}
+
+QLabel {
+    background: transparent;
+    color: #E8ECEE;
+    font: 13px "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+    padding: 2px;
+}
+
+QLabel[uiRole="muted"] {
+    color: #6B767E;
+    font: 12px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+QLabel[uiRole="secondary"] {
+    color: #9AA5AD;
+}
+
+QLabel[uiRole="title"] {
+    color: #E8ECEE;
+    font: 600 15px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+QLabel[uiRole="mono"] {
+    font: 12px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color: #9AA5AD;
+}
+
+/* ---- 按钮：normal / hover / active / disabled / loading ---- */
+QPushButton {
+    background: #20262B;
+    color: #E8ECEE;
+    border: 1px solid #2A3136;
+    border-radius: 6px;
+    padding: 6px 14px;
+    min-height: 24px;
+    font: 13px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+QPushButton:hover {
+    background: #2A3136;
+    border-color: #455364;
+}
+
+QPushButton:pressed, QPushButton[uiState="active"] {
+    background: #12312E;
+    border-color: #2DD4BF;
+    color: #E8ECEE;
+}
+
+QPushButton:disabled, QPushButton[uiState="disabled"] {
+    background: #1B2024;
+    color: #6B767E;
+    border-color: #2A3136;
+}
+
+QPushButton[uiState="loading"] {
+    background: #12312E;
+    color: #2DD4BF;
+    border-color: #2DD4BF;
+}
+
+QPushButton[uiVariant="primary"] {
+    background: #2DD4BF;
+    color: #08312D;
+    border-color: #2DD4BF;
+    font: 600 13px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+QPushButton[uiVariant="primary"]:hover {
+    background: #5EEAD4;
+    border-color: #5EEAD4;
+}
+
+QPushButton[uiVariant="primary"]:disabled,
+QPushButton[uiVariant="primary"][uiState="disabled"] {
+    background: #12312E;
+    color: #6B767E;
+    border-color: #2A3136;
+}
+
+QPushButton[uiVariant="ghost"] {
+    background: transparent;
+    border-color: transparent;
+    color: #9AA5AD;
+}
+
+QPushButton[uiVariant="ghost"]:hover {
+    background: #20262B;
+    color: #E8ECEE;
+}
+
+QToolButton {
+    background: transparent;
+    color: #9AA5AD;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+QToolButton:hover {
+    background: #20262B;
+    color: #E8ECEE;
+}
+
+/* ---- 输入 ---- */
+QLineEdit {
+    background: #14181B;
+    color: #E8ECEE;
+    border: 1px solid #2A3136;
+    border-radius: 6px;
+    padding: 6px 10px;
+    min-height: 24px;
+    font: 13px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+QLineEdit:hover {
+    border-color: #455364;
+}
+
+QLineEdit:focus {
+    background: #1B2024;
+    border-color: #5EEAD4;
+    outline: 2px solid #5EEAD4;
+}
+
+QLineEdit:disabled {
+    color: #6B767E;
+    background: #1B2024;
+}
+
+QTextEdit {
+    background: #14181B;
+    color: #E8ECEE;
+    border: 1px solid #2A3136;
+    border-radius: 6px;
+    padding: 8px;
+    font: 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+QTextEdit:focus {
+    border-color: #5EEAD4;
+    outline: 2px solid #5EEAD4;
+}
+
+QTextEdit:read-only {
+    background: #14181B;
+}
+
+QCheckBox {
+    background: transparent;
+    color: #E8ECEE;
+    spacing: 8px;
+    font: 13px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+QCheckBox::indicator {
+    width: 15px;
+    height: 15px;
+    border: 1px solid #455364;
+    border-radius: 4px;
+    background: #14181B;
+}
+
+QCheckBox::indicator:hover {
+    border-color: #2DD4BF;
+}
+
+QCheckBox::indicator:checked {
+    background: #2DD4BF;
+    border-color: #2DD4BF;
+}
+
+QCheckBox:focus {
+    outline: 2px solid #5EEAD4;
+}
+
+QComboBox {
+    background: #20262B;
+    color: #E8ECEE;
+    border: 1px solid #2A3136;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font: 13px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+QComboBox:focus {
+    border-color: #5EEAD4;
+    outline: 2px solid #5EEAD4;
+}
+
+/* ---- 列表：证据线为主视图，选中态用主色底 + 主色左边框 ---- */
+QListWidget {
+    background: #14181B;
+    color: #E8ECEE;
+    border: 1px solid #2A3136;
+    border-radius: 6px;
+    padding: 4px;
+    font: 13px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+QListWidget::item {
+    background: #1B2024;
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid #2A3136;
+    padding: 8px 10px;
+    min-height: 36px;
+}
+
+QListWidget::item:hover {
+    background: #20262B;
+}
+
+QListWidget::item:selected {
+    background: #12312E;
+    color: #E8ECEE;
+    border-left: 3px solid #2DD4BF;
+}
+
+QListWidget:focus {
+    border-color: #5EEAD4;
+    outline: 2px solid #5EEAD4;
+}
+
+/* 冲突条目：语义色边框 + 类型标签（StatusTag）双通道提示 */
+QWidget[uiConflict="true"] {
+    border-left: 3px solid #FEC84B;
+}
+
+/* 留白占位条：单源失败时显式占位，不伪造时间或摘要 */
+QWidget[uiBlank="true"] {
+    background: #3A2A0B;
+    border-left: 3px solid #FEC84B;
+    border-radius: 4px;
+}
+
+QListView {
+    background: #14181B;
+    color: #E8ECEE;
+    border: 1px solid #2A3136;
+}
+
+/* ---- 表格 / 树：数值与编码列用等宽字体（tabular-nums 语义） ---- */
+QTableWidget, QTableView {
+    background: #14181B;
+    color: #E8ECEE;
+    border: 1px solid #2A3136;
+    gridline-color: #2A3136;
+    font: 12px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    selection-background-color: #12312E;
+    selection-color: #E8ECEE;
+}
+
+QTableWidget:focus, QTableView:focus {
+    border-color: #5EEAD4;
+    outline: 2px solid #5EEAD4;
+}
+
+QHeaderView::section {
+    background: #1B2024;
+    color: #9AA5AD;
+    border: 0;
+    border-bottom: 1px solid #2A3136;
+    padding: 8px;
+    font: 600 12px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+QTreeWidget {
+    background: #14181B;
+    color: #E8ECEE;
+    border: 1px solid #2A3136;
+    font: 12px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+QTreeWidget::item:selected {
+    background: #12312E;
+    border-left: 3px solid #2DD4BF;
+}
+
+/* ---- 滚动条：细、克制 ---- */
+QScrollBar:vertical {
+    background: #14181B;
+    width: 10px;
+    margin: 0;
+    border: 0;
+}
+
+QScrollBar::handle:vertical {
+    background: #455364;
+    border-radius: 5px;
+    min-height: 24px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #60798B;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    background: transparent;
+    height: 0;
+}
+
+QScrollBar:horizontal {
+    background: #14181B;
+    height: 10px;
+    border: 0;
+}
+
+QScrollBar::handle:horizontal {
+    background: #455364;
+    border-radius: 5px;
+    min-width: 24px;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    background: transparent;
+    width: 0;
+}
+
+/* ---- 菜单 / 提示 / 状态条 ---- */
+QMenu {
+    background: #1B2024;
+    color: #E8ECEE;
+    border: 1px solid #2A3136;
+    border-radius: 6px;
+    padding: 4px;
+    font: 13px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+QMenu::item {
+    padding: 7px 24px 7px 12px;
+    border-radius: 4px;
+}
+
+QMenu::item:selected {
+    background: #12312E;
+    color: #2DD4BF;
+}
+
+QMenu::separator {
+    height: 1px;
+    background: #2A3136;
+    margin: 4px 8px;
+}
+
+QToolTip {
+    background: #20262B;
+    color: #E8ECEE;
+    border: 1px solid #455364;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font: 12px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+QStatusBar {
+    background: #1B2024;
+    color: #9AA5AD;
+    border-top: 1px solid #2A3136;
+    font: 12px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+QStatusBar::item {
+    border: 0;
+}
+
+/* ---- 标签页 / 进度 / 分割 ---- */
+QTabWidget::pane {
+    background: #1B2024;
+    border: 1px solid #2A3136;
+    border-radius: 6px;
+    top: -1px;
+}
+
+QTabBar::tab {
+    background: #14181B;
+    color: #9AA5AD;
+    border: 1px solid #2A3136;
+    padding: 7px 14px;
+    font: 13px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+QTabBar::tab:selected {
+    background: #12312E;
+    color: #2DD4BF;
+    border-bottom: 2px solid #2DD4BF;
+}
+
+QProgressBar {
+    background: #14181B;
+    border: 1px solid #2A3136;
+    border-radius: 6px;
+    text-align: center;
+    color: #9AA5AD;
+    font: 12px ui-monospace, Menlo, Consolas, monospace;
+}
+
+QProgressBar::chunk {
+    background: #2DD4BF;
+    border-radius: 5px;
+}
+
+QSplitter::handle {
+    background: #2A3136;
+}
+
+QSplitter::handle:horizontal {
+    width: 1px;
+}
+
+QSplitter::handle:vertical {
+    height: 1px;
+}
+
+/* ---- 对话框 ---- */
+QDialog {
+    background: #1B2024;
+    color: #E8ECEE;
+    font: 13px "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+QMessageBox {
+    background: #1B2024;
+    color: #E8ECEE;
+}

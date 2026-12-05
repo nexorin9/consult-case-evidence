@@ -1,0 +1,35 @@
+$ PYTHONPATH=src python3 -m consult_evidence evidence --topic consult_time_limit --out out
+制度要件：会诊时限（consult_time_limit）
+要件出处：国卫医发〔2018〕8号 三、会诊制度（二）基本要求 第2项
+检索词：会诊 10分钟 24小时 机构内 普通会诊
+判定：构成依据 1 条 / 同主题但非依据 2 条 / 不相关 2 条
+要素覆盖：3/3
+依据 1. 国卫医发〔2018〕8号 · 三、会诊制度 / （二）基本要求 第27段｜sha256:33fefbaad0bd2c6d…｜回查通过
+    原文：2.按病情紧急程度，会诊分为急会诊和普通会诊。机构内急会诊应当在会诊请求发出后10分钟内到位，普通会诊应当在会诊发出后24小时内完成。
+产物：out/evidence_line.json
+产物：out/evidence_line.md
+
+$ PYTHONPATH=src python3 -m consult_evidence evidence --topic consult_record --filter doc_no=国卫医发〔2018〕8号 --filter section=会诊制度 --top-k 3 --out out/filtered
+制度要件：会诊情况与意见的记录去向（consult_record）
+要件出处：国卫医发〔2018〕8号 三、会诊制度（二）基本要求 第4项
+检索词：会诊 会诊单 病程 记录 记载
+判定：构成依据 1 条 / 同主题但非依据 2 条 / 不相关 0 条
+要素覆盖：2/2
+依据 1. 国卫医发〔2018〕8号 · 三、会诊制度 / （二）基本要求 第29段｜sha256:2f26834efdce1697…｜回查通过
+    原文：4.原则上，会诊请求人员应当陪同完成会诊，会诊情况应当在会诊单中记录。会诊意见的处置情况应当在病程中记录。
+产物：out/filtered/evidence_line.json
+产物：out/filtered/evidence_line.md
+
+$ PYTHONPATH=src python3 -m consult_evidence doctor
+# 自检：会诊病例证据检索系统
+
+Python：3.10.20（要求 ≥3.10）
+操作人：未设置｜角色：consult_organizer
+
+## 语料
+根目录：/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/domain
+官方文件：30 份
+跳过：corpus/prescribing/rx_mgmt_people_药师将审核医生处方规范落地报道.txt（抓取时编码已损坏（2019 处替换字符），不可作制度依据）
+跳过：corpus/records/mr_writing_spec_2010_病历书写基本规范.txt（抓取时编码已损坏（5553 处替换字符），不可作制度依据）
+
+## 出站端点与凭据位（只报存在 / 缺失，不打印密钥）
